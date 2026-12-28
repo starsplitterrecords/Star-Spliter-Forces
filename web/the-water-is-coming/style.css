@@ -1,0 +1,54 @@
+:root{color-scheme:dark;--ink:#101d20;--deep:#19383b;--glass:#78958e;--fog:#d3dcd6;--white:#e2f0f1;--ochre:#e3af35;--orange:#f16b32;--paper:#e5dac0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--fog);font:500 17px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:700 17px "Barlow Semi Condensed","Arial Narrow",sans-serif;min-height:46px;padding:0 16px;border:0;border-radius:3px;background:#0b1719d9;color:var(--white);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.main{width:100%;min-height:58px;background:var(--ochre);color:var(--ink);font:400 30px/1 "League Gothic",Impact,sans-serif;letter-spacing:.02em}
+.pair{display:flex;flex-wrap:wrap;gap:8px}.pair button{flex:1 1 auto}
+#cold{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 35%,#b5c6c4cc 120%)}
+#wait{position:absolute;inset:0;margin:0;display:grid;place-items:center;background:var(--ink);z-index:20;padding:20px;text-align:center}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0b1719b0,transparent 38%,transparent 52%,#0b1719e6 78%);pointer-events:none}
+#title>*{pointer-events:auto;width:100%;max-width:470px}
+h1{font:400 clamp(66px,20vw,118px)/.84 "League Gothic",Impact,sans-serif;margin:0;color:#e8e5dc;max-width:4.6em}
+#sub{margin:10px 0 0;color:var(--fog)}
+#foot{display:grid;gap:10px}
+#text{background:#e8e5dc;color:#253b48;border-radius:14px 14px 14px 3px;padding:10px 14px 12px;justify-self:start;max-width:440px}
+#text b{font-size:14px;color:#56788b}#text p{margin:0;line-height:1.32}
+#keys{margin:0;font-size:15px;color:#b5c6c4}
+#hud{position:absolute;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#staff{position:absolute;left:14px;top:14px;width:26px;height:190px;background:#594d3c;border:2px solid #0b1719;overflow:hidden}
+#staff s{position:absolute;left:0;right:0;height:9px}
+#lvl{position:absolute;left:0;right:0;bottom:0;background:#315354d9;border-top:3px solid var(--white)}
+#dir{position:absolute;left:0;right:0;bottom:4px;height:22px}
+#dir::after{content:"";position:absolute;left:5px;border:6px solid transparent;border-top:9px solid var(--white);top:7px}
+#dir.up::after{border-top:6px solid transparent;border-bottom:9px solid var(--orange);top:-1px}
+#place{position:absolute;left:54px;right:86px;top:14px;font:400 32px/1 "League Gothic",Impact,sans-serif;color:var(--white);text-shadow:0 2px 6px #000a;transition:opacity .8s}
+#mapb{position:absolute;right:14px;top:14px}
+#coldbar{position:absolute;left:54px;top:46px;font-size:15px;font-weight:700}
+#coldbar i{display:block;width:120px;height:8px;background:#0b1719;margin-top:3px}#coldbar b{display:block;height:100%;background:var(--white)}
+#say{position:absolute;left:54px;right:14px;top:84px;max-width:520px;font-size:18px;line-height:1.32}
+#say span{display:inline-block;background:#0b1719d9;padding:9px 14px;border-radius:3px}
+#say .note{background:var(--paper);color:#2a2a26;font:600 25px/1.08 Caveat,cursive;text-align:left}
+#stick{position:absolute;left:22px;bottom:calc(34px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;border:3px solid #d3dcd655;background:#0b171955}
+#stick i{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:#d3dcd6b0}
+#act{position:absolute;right:18px;bottom:calc(60px + env(safe-area-inset-bottom,0px));min-height:72px;max-width:46%;background:var(--ochre);color:var(--ink);font-size:20px;line-height:1.1}
+.nokey #stick{display:none}.nokey #say{top:auto;left:0;right:0;bottom:70px;margin:auto;text-align:center}
+#panel,#end{position:absolute;inset:0;background:#0b1719f2;overflow-y:auto;z-index:8;touch-action:pan-y}
+#sheet{max-width:620px;margin:auto;padding:0 16px 30px}
+#sheet header{position:sticky;top:0;background:#0b1719;display:flex;justify-content:space-between;align-items:center;padding:12px 0;z-index:1}
+h2{font:400 38px/1 "League Gothic",Impact,sans-serif;margin:0;color:var(--white)}
+#px{background:var(--deep)}
+#map{width:100%;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);object-fit:contain;display:block}
+#mk{margin:10px 0;font-size:16px;color:#b5c6c4}
+.find{background:var(--paper);color:#2a2a26;padding:12px 16px 14px;margin-bottom:8px}
+.find b{display:block;font-size:17px}.find span{font-size:15px;color:#594d3c}.find p{margin:6px 0 0;font:600 24px/1.1 Caveat,cursive}
+.find.no{background:var(--deep);color:#a9bdb8}.find.no span{color:#a9bdb8}
+#end>div{width:min(100%,420px);margin:auto;padding:16px;display:grid;gap:10px;min-height:100%;align-content:center}
+#card{width:100%;max-height:calc(100vh - 270px);object-fit:contain;-webkit-touch-callout:default}
+#eline{margin:0;text-align:center}
+@media(min-width:760px){#title{padding:44px 48px}#foot{gap:12px}#staff{height:260px}}
+@media(max-height:680px){h1{font-size:62px}#staff{height:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

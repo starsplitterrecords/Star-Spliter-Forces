@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Water Is Coming</title>
+<meta name="claude:search" content="The Water Is Coming is a playable 3D exploration game set in Low Tide, a flooded coastal district that can be walked when the sea goes out. You cross the flats, search an unfinished mall, tower and neighborhood, and get back before the water does. Routes open and close with the tide, and a hand-drawn map fills in as you learn the ground. Moonlit teal fog, wet concrete and painted tide posts. No combat. A walking, exploration or expedition game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Caveat:wght@600&family=League+Gothic&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="cv" aria-label="The District at low tide"></canvas>
+<div id="cold"></div>
+
+<section id="title">
+  <div id="head"><h1>The Water Is Coming</h1><p id="sub">A Low Tide expedition</p></div>
+  <div id="foot">
+    <div id="text"><b>Kevin</b><p id="kev"></p></div>
+    <button id="go" class="main">Go over the wall</button>
+    <div class="pair"><button id="tmap">Your map</button><button id="tfinds">What you brought back</button><button id="mute">Sound on</button></div>
+    <p id="keys"></p>
+  </div>
+</section>
+
+<section id="hud" hidden>
+  <div id="staff" role="img" aria-label="Tide post"><i id="lvl"></i><span id="dir"></span></div>
+  <div id="place"></div>
+  <button id="mapb">Map</button>
+  <div id="coldbar" hidden>Cold<i><b></b></i></div>
+  <div id="say" role="status"></div>
+  <div id="stick"><i></i></div>
+  <button id="act" hidden></button>
+</section>
+
+<section id="panel" hidden><div id="sheet">
+  <header><h2 id="ph"></h2><button id="px">Close</button></header>
+  <canvas id="map" width="900" height="1240"></canvas>
+  <p id="mk"></p><div id="list"></div>
+</div></section>
+
+<section id="end" hidden><div>
+  <img id="card" alt=""><p id="eline"></p>
+  <button id="again" class="main">Next low tide</button>
+  <div class="pair"><button id="copy">Copy text</button><button id="save" hidden>Save map</button></div>
+</div></section>
+
+<p id="wait">Waiting for the water to go out…</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="world.js"></script>
+<script src="render.js"></script>
+<script src="game.js"></script>
+</body></html>
