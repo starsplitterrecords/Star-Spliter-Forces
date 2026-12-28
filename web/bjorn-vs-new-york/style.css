@@ -1,0 +1,30 @@
+:root{color-scheme:light;--paper:#f3f0e4;--ink:#11202c;--navy:#0e2a3f;--blue:#1c5f9c;--pale:#cfe6f3;--red:#c1272d;--band:#dcff1f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:var(--navy);color:var(--ink);font:500 16px/1.4 "Overpass Mono",ui-monospace,monospace;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:700 16px "Overpass Mono",ui-monospace,monospace;color:var(--ink);background:var(--paper);border:2px solid var(--ink);min-height:48px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--band);outline-offset:2px}
+.main{width:100%;min-height:64px;background:var(--band);font:400 29px/1 Anton,Impact,sans-serif}
+.pair{display:flex;gap:8px;flex-wrap:wrap}.pair button{flex:1 1 auto}
+#game,#cv{position:absolute;inset:0;width:100%;height:100%;display:block}#cv{touch-action:none}
+#quit{position:absolute;right:10px;top:10px;min-height:44px;font-size:14px;z-index:2}
+#load{position:absolute;inset:0;margin:0;display:grid;place-items:center;background:var(--paper);z-index:9}
+#title{position:absolute;inset:0;background:#d9d3c4;overflow:hidden}
+#poster{position:absolute;left:50%;top:64px;height:calc(100% - 64px);aspect-ratio:1100/1448;min-width:100%;transform:translateX(-50%);background:url(art/waiting.jpg) center top/cover}
+#sign{position:absolute;left:33.4%;width:32.6%;top:13.9%;height:4.9%;background:#0b1118;color:#a9dcff;display:flex;align-items:center;justify-content:center;gap:.4em;font:500 min(2.4vh,22px)/1 Arial,sans-serif;white-space:nowrap}#sign b{font-weight:500}
+#head{position:absolute;left:0;right:0;top:0;background:var(--paper);border-bottom:4px solid var(--ink);padding:14px 18px 10px;text-align:center}
+h1{font:400 clamp(38px,11.6vw,76px)/1 Anton,Impact,sans-serif;margin:0;color:var(--ink)}
+#head p{margin:4px 0 0;font-weight:700}
+#menu{position:absolute;left:0;right:0;bottom:0;margin:auto;width:min(100%,460px);padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px}
+#best{margin:0;text-align:center;background:var(--paper);padding:4px;font-weight:700;font-size:15px}#best:empty{display:none}
+#practice,#end{position:absolute;inset:0;background:var(--paper);overflow-y:auto;z-index:4}
+#practice>div{max-width:640px;margin:auto;padding:0 16px 24px}
+#practice header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--paper);padding:12px 0}
+h2{font:400 36px/1 Anton,Impact,sans-serif;margin:0}#practice p{margin:0 0 12px}
+#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#plist button{background:var(--pale);border-color:var(--blue);min-height:76px;text-align:left;line-height:1.2;padding:8px 12px}
+#plist small{display:block;font-size:14px;font-weight:500;margin-top:3px}
+#end{background:var(--navy)}#end>div{width:min(100%,430px);min-height:100%;margin:auto;padding:14px 16px;display:grid;gap:10px;align-content:center;color:var(--paper)}
+#card{width:100%;max-height:calc(100vh - 285px);object-fit:contain;-webkit-touch-callout:default}
+#eline{margin:0;text-align:center;font:400 21px/1.2 "Patrick Hand",cursive}#end a{color:var(--band);text-align:center;padding:6px;font-weight:700}
+@media(min-width:760px){#poster{min-width:0;width:auto}#title{background:#cfc9ba}#head{right:auto;bottom:0;width:34%;border:0;border-right:4px solid var(--ink);display:flex;flex-direction:column;justify-content:center;text-align:left;padding:30px}h1{font-size:clamp(52px,7vw,104px);line-height:1.02}#poster{left:34%;right:0;top:0;width:66%;height:100%;aspect-ratio:auto;transform:none;background-size:contain;background-color:#cfc9ba;background-repeat:no-repeat;background-position:center}#sign{display:none}#menu{left:30px;right:auto;width:calc(34% - 60px);padding:0 0 30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

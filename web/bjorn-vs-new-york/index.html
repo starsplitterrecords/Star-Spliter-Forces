@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bjorn vs. New York</title>
+<meta name="claude:search" content="Bjorn vs. New York is a fast comic minigame collection from Vikings 2026! A ninth-century Viking gets five seconds at a time to swipe a fare card, quiet a radiator, find exact change, sign a form, board the right train and more, each one faster than the last. Three coffees and you are out, then the city files your case. Painted comic-book panels, municipal forms and red tape. A microgame arcade like WarioWare.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Overpass+Mono:wght@500;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="game">
+  <canvas id="cv" aria-label="Game"></canvas>
+  <button id="quit" hidden>Quit</button>
+</main>
+
+<section id="title">
+  <div id="poster"><div id="sign">Now serving: <b id="tk">Bjorn</b></div></div>
+  <div id="head"><h1>Bjorn vs. New&nbsp;York</h1><p>A Vikings 2026! game</p></div>
+  <div id="menu"><button id="go" class="main">Take a number</button><div class="pair"><button id="prac">Practice</button><button id="mute">Sound on</button></div><p id="best"></p></div>
+</section>
+
+<section id="practice" hidden><div>
+  <header><h2>Practice</h2><button id="pback">Back</button></header>
+  <p>One errand at a time, as slow as the city goes.</p><div id="plist"></div>
+</div></section>
+
+<section id="end" hidden><div>
+  <img id="card" alt=""><p id="eline"></p>
+  <button id="again" class="main">Take another number</button>
+  <div class="pair"><button id="copy">Copy text</button><button id="save" hidden>Save form</button><button id="home">Leave</button></div>
+  <a href="https://star-splitter-visions.vercel.app/series/vikings-2026">Read Vikings 2026!</a>
+</div></section>
+<p id="load">Please have a seat…</p>
+<script src="games.js"></script>
+<script src="main.js"></script>
+</body></html>
