@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Behind the Glass</title>
+<meta name="claude:search" content="Behind the Glass is an aquarium management game set at Azure Reach, a marine park. Build a coral reef, a jelly gallery, a kelp forest and an open ocean tank, choose what goes in each spot, and bring in clownfish, garden eels, an octopus, a sea turtle, sardines, sharks, eagle rays and a manta. Animals that have what they need do something worth watching. 3D swimming fish, a field book and postcards.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="titling">
+<canvas id="gl" aria-label="The aquarium. Drag to walk along the glass, tap an animal to meet it."></canvas><canvas id="fg" aria-hidden="true"></canvas>
+
+<section id="title"><h1>Behind<br>the Glass</h1><p>An Azure Reach game</p><button id="go" class="main">Open the doors</button><div class="row"><button id="how">How it works</button><button class="mute">Sound on</button></div></section>
+
+<header id="hud"><div id="stats"><b id="money">$0</b><span id="day"><i></i><em>Day 1</em></span><span id="calm"><em>Calm</em><i><u></u></i></span><button id="menu" aria-label="Park menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><nav id="tabs"></nav><button id="hint"></button></header>
+
+<div id="says" aria-live="polite"></div>
+<button id="chip" hidden><span></span><b>Watch</b></button>
+<div id="mode" hidden><span></span><button>Done</button></div>
+<div id="note" hidden><p class="k"></p><h2></h2><p class="t"></p><button class="main">Back to the park</button></div>
+<button id="leave" hidden>Stop watching</button>
+
+<nav id="dock">
+ <button data-s="animals"><svg viewBox="0 0 32 32"><path d="M3 16c5-8 14-9 20-1l6-5v12l-6-5c-6 8-15 7-20-1Z"/><circle cx="10" cy="14.5" r="1.6" class="d"/></svg>Animals</button>
+ <button data-s="habitat"><svg viewBox="0 0 32 32"><path d="M16 29V13M16 21 9 14V7M16 18l7-6V6M9 14 5 11M23 12l4-1M16 13V4"/></svg>Habitat</button>
+ <button data-s="feed"><svg viewBox="0 0 32 32"><path d="M6 6h20l-3 9H9Z"/><circle cx="11" cy="20" r="1.5" class="d"/><circle cx="17" cy="23" r="1.5" class="d"/><circle cx="21" cy="19" r="1.5" class="d"/><circle cx="13" cy="27" r="1.5" class="d"/></svg>Feed</button>
+ <button data-s="wipe"><svg viewBox="0 0 32 32"><path d="M5 7h22v5H5ZM16 12v16M9 18c-2 3-2 4 0 5M23 18c2 3 2 4 0 5"/></svg>Glass<i class="dot" hidden></i></button>
+ <button data-s="book"><svg viewBox="0 0 32 32"><path d="M16 8c-4-3-8-3-12-2v19c4-1 8-1 12 2 4-3 8-3 12-2V6c-4-1-8-1-12 2Zm0 0v19"/></svg>Book</button>
+</nav>
+<aside id="sheet" hidden aria-label="Panel"><header><h2></h2><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="body"></div></aside>
+<div id="card" hidden role="dialog" aria-modal="true"><div></div></div>
+<p id="nogl" hidden>This game draws in 3D, and this browser has 3D switched off. Try another browser or device.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="rules.js"></script><script src="animals.js"></script><script src="tank.js"></script><script src="game.js"></script>
+</body></html>
