@@ -7,8 +7,8 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5-FIRST+1};
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(a,r)=>{a=[...a];for(let i=a.length;i>1;){const j=r()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-/* the deck is reshuffled each time it runs out, so a request never repeats within a cycle */
-const deskFor=n=>{const per=Math.floor(CASES.length/PER),k=n-1,c=Math.floor(k/per),i=((k%per)+per)%per;return shuffle(CASES.map(q=>q.id),rng(c*7919+31)).slice(i*PER,i*PER+PER)};
+/* six desks per batch of 36; batches take turns, and each comes back in a new order */
+const BATCH=36,deskFor=n=>{const k=n-1,days=BATCH/PER,c=Math.floor(k/days),i=((k%days)+days)%days,m=Math.floor(CASES.length/BATCH),b=((c%m)+m)%m;return shuffle(CASES.slice(b*BATCH,b*BATCH+BATCH).map(q=>q.id),rng(c*7919+31)).slice(i*PER,i*PER+PER)};
 const find=id=>CASES.find(q=>q.id===id)||MAIL[id];
 /* two poses each (asking, reacting) and the side of the room they were drawn on */
 const CAST={hork:['Hork','hork1r','hork2r'],eric:['Sir Eric','eric1l','eric2r'],kevin:['Kevin','kevin1l','kevin2l'],grov:['Grov','grov1r','grov2r'],burz:['Burz','burz1l','burz2l'],murray:['Murray','murray1l','murray2r'],sweeps:['Sweeps','sweeps1r','sweeps2l'],orc:['Dungeon attendant','orc1l','orc2l'],vil:['Villager','vil1r','vil2l'],rain:['Lady Raindew','rain2r','rain2r'],lord:['The Dark Lord','lord1r','lord1r']};
@@ -23,7 +23,7 @@ let g=null,busy=false,cardCv=null;
 
 /* ---------- a shift ---------- */
 function clockIn(ot){audio();$('title').hidden=$('end').hidden=true;$('game').hidden=false;const n=today();
- if(!ot&&S.cur&&S.cur.day===n)g=S.cur;else{const ids=deskFor(n);g={day:ot?0:n,q:ot?shuffle(CASES.map(q=>q.id).filter(i=>!ids.includes(i)),Math.random).slice(0,PER):[...S.pending.slice(0,2),...ids],i:0,d:0,m:40,g:0,goal:ot?BASE:S.goal,log:'',end:''};if(!ot){S.pending=S.pending.slice(2);S.cur=g;store()}}
+ if(!ot&&S.cur&&S.cur.day===n)g=S.cur;else{const ids=deskFor(n),soon=new Set([0,1,2,3,4,5].flatMap(k=>deskFor(n+k)));g={day:ot?0:n,q:ot?shuffle(CASES.map(q=>q.id).filter(i=>!soon.has(i)),Math.random).slice(0,PER):[...S.pending.slice(0,2),...ids],i:0,d:0,m:40,g:0,goal:ot?BASE:S.goal,log:'',end:''};if(!ot){S.pending=S.pending.slice(2);S.cur=g;store()}}
  if(g.end)return review();meters();show()}
 function face(k,pose,line){const f=CAST[k][pose],im=$('who'),side=f.slice(-1);im.src=`art/${f.slice(0,-1)}.webp`;im.alt=CAST[k][0];im.className=side;const b=$('balloon');b.className=side==='l'?'r':'l';b.firstElementChild.textContent=line;for(const e of[im,b]){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
 function show(){const q=find(g.q[g.i]);busy=false;$('desk').textContent=g.day?`Desk ${g.day}`:'Overtime';$('count').textContent=`${MAIL[q.id]?'Follow-up':'Request'} ${g.i+1} of ${g.q.length}`;

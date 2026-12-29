@@ -2,6 +2,7 @@
    case_(id, who, what they say, form title, [label, value, ...], fine print, approve, deny, escalate)
    approve/deny: [reply, darkness, morale, good deeds, follow-up id]
    escalate: [the Dark Lord's reply, darkness, morale, good deeds]; it always raises the goal by 10.
+   Requests come in batches of 36, six desks each: add new ones at the end, 36 at a time.
    The fine print is the clue. Follow-ups (MAIL) only arrive because of an earlier decision. */
 'use strict';
 const CASES=[],MAIL={};
@@ -105,4 +106,96 @@ mail('bottled','burz',"Villagers are bottling the darkness and selling it. We're
 ["We sued. We own it all now. It's twice the price and slightly less dark.",15,2,0],["So anyone can have it for free. It's never been so popular.",12,0,6],["Buy them. Then bottle them."]);
 mail('posy2','kevin',"Posy's cancelled all my meetings. I've had lunch. Outside. Is she allowed to do that?",'Org chart amendment',['New title','Posy, Director','Reports to','Nobody'],'Raids are up a third since she arrived.',
 ["She's given me a sticker. It says 'trying.'",16,8,0],["She's gone home. She left a handover document. It's better than mine.",4,-8,4],["She has my old chair. See that she can reach the desk."]);
+
+/* ---------- second batch: desks 7 to 12 ---------- */
+case_('ram','hork',"The lads want to retire the battering ram. They've named him Gerald.",'Retirement request: Gerald',['Gates opened','212','Retirement plan','A field'],'Gerald is the only weapon we own that works.',
+["He's got his own field. Kids climb on him. The enemy sent flowers.",0,12,18,'slide'],["Took him back out. He did two gates before lunch. The lads cried the whole way through.",16,-8,0],["Retire him. At speed."]);
+case_('choir','grov',"Some of the ghosts would like to form a choir.",'New activity: ghost choir',['Members','90','Rehearsals','Nightly'],'Rehearsals are held above the village. None of them can sing.',
+["The village hasn't slept in a week. Someone begged us to stop, so we took it as a request.",15,3,0],["I've told them no. The village sent a note saying how peaceful it's been.",1,-5,16],["Add a drum."]);
+case_('bats','sweeps',"Ten thousand bats in the belfry. Want them gone?",'Pest control: belfry',['Bats','10,000','Mess','Considerable'],'The bats eat every mosquito for nine miles.',
+["All gone. Whole valley's itching. They think it's a curse. I said thanks.",16,-5,0],["Left them. Nobody in the valley's been bitten all summer. Kids built them a little house.",0,2,16],["Keep the bats. Stop feeding them mosquitoes."]);
+case_('scarecrows','murray',"I've enchanted the scarecrows so they can walk about.",'Field test: scarecrows',['Quantity','40','Instructions','"Scare crows"'],'They will do exactly that, and nothing else.',
+["Not one crow. It's the best harvest in eighty years. They wave at people.",1,2,22],["I made them stand still again. They can still walk. They're just choosing their moment.",14,-3,0],["Teach them to knock."]);
+case_('portrait','kevin',"I'd like my portrait up in every village. A friendly one.",'Print order: portraits',['Copies','800','Expression','Warm'],'The eyes follow you. The painter couldn\'t get them to stop.',
+["They're up! Nobody goes out at night now. Nobody goes out in the day, either. Do I look warm?",16,0,0],["The painter did them a meadow instead. People have picnics in front of it. I'd picnic with them.",1,-2,16],["Use mine. It has no expression."]);
+case_('library','eric',"We took a whole library in that last raid. Could we lend the books out?",'Proposal: lending library',['Books','6,000','Late fees','Undecided'],'Every single book is volume two.',
+["Everyone's desperate to know how it starts. There have been fistfights.",15,2,0],["I just left them outside, then. Someone turned up with all the volume ones. There's a story hour.",0,0,18],["Remove the last page of each."]);
+case_('well','burz',"I'd like to start charging the village to use its own well.",'Revenue proposal: well fee',['Price','1 copper a bucket','Customers','340'],'We poisoned that well in the spring. Nobody has told them.',
+["They wouldn't pay. They dug a new one. It's the cleanest water in the county.",3,0,18],["So it's still free, and they're all still drinking it. They're green, but they're saving money.",15,1,0],["Charge them for the antidote."]);
+case_('chess','orc',"Fellow in cell two would like a chess partner, sir.",'Prisoner request: chess',['Sentence','40 years','Ability','Grandmaster'],'He likes to explain each mistake to you afterward.',
+["Gave him cell three. Cell three's lost ninety games. Every one of them's been explained.",15,0,0],["No partner. So he's teaching the whole corridor through the wall. They've got a league.",0,-2,17],["Take one of his bishops."]);
+case_('hound','hork',"Found a hellhound pup. Can I keep him?",'Animal registration',['Heads','3','Name','Biscuit'],'Grows to forty feet. Likes everybody.',
+["He's guarding the gate. Everyone who comes by gives him a treat. Three treats.",2,20,13,'gate'],["Took him back to the underworld. He looked round at me. All of him did.",14,-14,0],["Keep the dog. Tell him nothing about me."]);
+case_('rent','burz',"I propose a second rent day. The first of the month, and also the thirtieth.",'Rent reform',['Households','900','Starting','Next month'],'Next month is February.',
+["Nobody can find the thirtieth. They've stopped paying on the first, too, to be safe.",3,0,16],["One rent day, then. But they'd heard about the second one. They've not slept since.",14,0,0],["Collect it on the thirtieth. I will provide one."]);
+case_('rainbow','murray',"The storm machine's jammed. It only makes rainbows. Shall I run it anyway?",'Equipment fault: storm machine',['Output','40 rainbows a day','Gold at the end','None'],'People will walk a very long way to find the end of one.',
+["Half the kingdom's missing. They set off Tuesday with shovels.",17,0,0],["I switched it off, and the sun came straight out. People have taken their coats off.",0,3,15],["Run it. Over a swamp."]);
+case_('cheese','kevin',"A village wants to build a statue of the Dark Lord. Voluntarily!",'Monument application',['Height','60 feet','Material','Cheddar'],'The village cheese festival starts Monday.',
+["They ate him. People came from miles around. I'm told he was a bit sharp.",0,5,19],["I told them no cheese. It was the whole festival. The children had already done his eyes.",15,-2,0],["Build it. Leave it in the sun."]);
+case_('shortcut','eric',"There's a shortcut to the elves' city. Shall I put it on the army map?",'Map correction',['Miles saved','40','Route','Through a meadow'],'It is an exceptionally nice meadow.',
+["They set off this morning. They got as far as the meadow. They've put blankets down.",1,16,15],["They've gone the long way instead. Through everybody's gardens.",15,-9,0],["Pave the meadow. Then use it."]);
+case_('jester','grov',"The late court jester has applied to come back. He wants to tour the villages.",'Resurrection request: jester',['Cause of death','An audience','New material','None'],'He no longer needs to breathe, so there are no pauses.',
+["He opened in Oxley on Monday. He hasn't finished. They barred the doors, but he's inside.",16,0,0],["I've put him back. Oxley held a minute's silence. They said it was his best work.",1,4,14],["Book him for the elves. Indefinitely."]);
+case_('laundry','orc',"Prisoners' laundry's come back, sir. It's all shrunk. Hand it out anyway?",'Laundry: 200 tunics',['Old size','Large','New size','Age seven'],'The village school lost all its uniforms in the flood.',
+["They can't bend their arms, sir. It's like looking at a room full of candles.",15,8,0],["Gave them to the school, then. Every kid's warm this winter. They've got our eye on the front.",2,0,19,'hats'],["Hand it out. Then wash the prisoners."]);
+case_('ship','burz',"There's a ghost ship for sale. Very low price. The crew's included.",'Purchase: ghost ship',['Price','500 gold','Crew','40, deceased'],'It can only sail where it sailed in life. It was a ferry.',
+["It does the harbor run eight times a day. It's always on time. People adore it.",2,2,18],["Someone else bought it for firewood. The crew are still out there at night, standing on nothing.",14,-5,0],["Buy it. Sell only one-way tickets."]);
+case_('vent','sweeps',"Canteen oven's smoking. I can run the pipe out over the village.",'Repair: canteen oven',['Pipe','90 feet','Dish of the day','Unknown'],'Nobody has been able to say what the canteen is cooking.',
+["Village has moved upwind. Then it turned out there isn't an upwind.",16,6,0],["Kept the smoke in here. Canteen's shut. The village sent us all sandwiches.",0,-7,15],["Point it at the elves. Add onions."]);
+case_('spiders','murray',"I've made the spiders bigger. Shall I let them out?",'Release form: 30 spiders',['Size','A horse','Temperament','Changed'],'They have also become quite shy, and rather good with silk.',
+["They hid in people's barns and started weaving. It's lovely stuff. They've opened a shop.",2,2,19,'loan'],["I've kept them indoors. They're all in one corner. It's the one above your desk.",14,-9,0],["Release them. Tell them nobody liked the silk."]);
+case_('oath','grov',"Some of the new staff have asked for a vegetarian blood oath.",'Oath variation request',['Requests','14','Substitute','Beet juice'],'Beet juice is not legally binding.',
+["Fourteen people have just worked out that they can leave. One's gone to get his coat.",0,12,14],["They used blood in the end. One of them fainted on the contract. That counts as a seal.",14,-8,0],["Accept the beets. Then take the blood as well."]);
+case_('lighthouse','hork',"We've captured a lighthouse. Knock it down?",'Demolition: lighthouse',['Keeper','Won\'t leave','Last slept','11 years ago'],'A better one opened next door in May. Nobody told the keeper.',
+["Down it came. He slept for two days. He's taken up painting. He sent you a seagull.",1,2,17],["Left it up. We just moved it a bit. Ships keep arriving in the tavern.",16,7,0],["Leave it standing. Put out the other one."]);
+case_('window','orc',"Block five would like a window, sir.",'Prisoner request: window',['Size','One foot square','View','The elves\' gardens'],'The elves\' gardens have fountains, music and free cake.',
+["They can see the whole party, sir. They can nearly smell the cake. They've asked for curtains.",16,0,0],["No window. So the elves came and painted them one. It's better. It's got a fox in it.",0,0,18],["Give them a window. Into block six."]);
+case_('wishes','eric',"People keep throwing coins in our well and making wishes. Should we grant any?",'Wishing well: backlog',['Coins','3,000','Wishes granted','0'],'Most of the wishes are about the neighbors.',
+["They all came true at once. Nobody in the valley has a roof, a cow or a nice nose anymore.",17,0,0],["No wishes, then. So they've all started helping each other instead. It was awful to watch.",0,-2,18],["Grant them all. A day late."]);
+case_('music','kevin',"The raiders would like theme music! I've found a band.",'Budget request: raid band',['Drums','12','Lutes','1'],'On a clear day, the band can be heard nine miles away.',
+["Everyone had left before we got there. They'd tidied up. They'd put out lemonade.",0,12,17],["No music. So they do it in silence now. They just sort of arrive. I've asked them not to do it to me.",16,-6,0],["Approve the band. Send it somewhere else."]);
+case_('moon','murray',"I've found a way to move the moon. Only a bit.",'Permit: moving the moon',['Distance','A bit','Direction','Closer'],'The moon pulls the tides. We are the only ones on a hill.',
+["The valley's knee-deep twice a day. Nobody's had dry socks since Sunday.",18,0,0],["I left it alone. It was a lovely one last night. Two couples got engaged.",0,2,15],["Closer."]);
+case_('robes','burz',"Grov wants silk robes for the skeletons. Six hundred of them.",'Uniform order: silk robes',['Cost','9,000 gold','Current uniform','None'],'Skeletons can\'t feel silk. They do know when they\'re being stared at.',
+["They look wonderful. They've stopped lurking. One of them did a twirl.",0,16,13],["No robes. They're going out as they are. A child fainted. Then a horse did.",15,-9,0],["No silk. Wool. In summer."]);
+case_('egg','kevin',"I'm sitting on an egg! Could I work from the nest for a while?",'Remote work request',['Location','The vault','Length','Eight weeks'],'The egg is a decorative rock. Nobody has told him.',
+["I've named her Margaret. I won't be calling any meetings until spring.",2,18,8,'margaret'],["I'll bring her to the office, then. You'll all have to whisper. For eight weeks.",14,-11,0],["Tell him in week seven."]);
+case_('hermit','eric',"There's a hermit living where we want the bottomless lake. He won't budge.",'Works order: bottomless lake',['Depth','Bottomless','Lake monster','On order'],'The hermit has always wanted a place by the water.',
+["He's got a dock now. He's taken up fishing. He's named the monster.",2,2,18],["No lake. So eleven families built houses there instead. They're all very musical. He's in pieces.",15,0,0],["Fill in the lake. With him watching."]);
+case_('knitting','hork',"The lads want to start a knitting circle.",'New activity: knitting',['Members','40','Needles','Old spears'],'First project: forty black hoods, no eyeholes.',
+["They wore the hoods out raiding. They couldn't see a thing. They hit six villages by accident.",16,12,0],["No knitting here, so they've joined the one in the village. They've made mittens. They've made friends.",0,-4,18,'thursday'],["Approved. I take a large."]);
+case_('signs','sweeps',"Road signs have all worn off. Want them repainted?",'Maintenance: road signs',['Signs','60','Last correct','Never'],'Most of our prisoners got here by taking a wrong turn.',
+["All fresh and clear. Nobody's wandered in since. The cells are half empty.",1,0,16],["Left them. A wedding party turned up this morning, looking for the church. They're in block six.",16,1,0],["Repaint them. They all say 'Church.'"]);
+case_('transfer','grov',"One of our ghosts wants a transfer. He says the house is haunted.",'Transfer request: ghost',['Haunted by','A toddler','New post','The courthouse'],'She follows him from room to room, asking why.',
+["He moans through all the verdicts now. Nobody knows who's guilty. They've jailed everyone, to be safe.",16,3,0],["I've told him to stay. He's learned a puppet show. She's stopped asking why. She asks for more.",0,-2,19],["Hire the toddler."]);
+case_('castle','burz',"There's an unclaimed castle. We could say we're the long-lost heir.",'Inheritance claim: one castle',['Value','90,000 gold','Real heir','Missing'],'The castle comes with the late owner\'s mother.',
+["It's ours. She's moved in here. She's told Kevin to stand up straight. He's still standing.",17,-12,0,'mother'],["It went to an orphanage, then. She's running it. There's a slide where the dungeon was.",0,0,18],["Claim the mother. Decline the castle."]);
+case_('crows','murray',"I've taught the crows to talk. Shall I let them go?",'Release form: 500 crows',['Vocabulary','What they\'ve overheard','Volume','Loud'],'They have lived on the village rooftops for nine years.',
+["They're telling everybody everything. The mayor's left. His wife's left. The other wife's left.",17,2,0],["I kept them here. They just repeat what I say. I hadn't realized I said 'good morning' so often.",1,9,9],["Release them. Tell them what I heard."]);
+case_('harvest','hork',"The enemy's asked if we could attack them after the harvest instead.",'Change of date: invasion',['Planned for','Tuesday','They suggest','October'],'They\'ve offered to help us bring in ours first.',
+["They helped with ours. We helped with theirs. Now nobody can remember who's invading who.",0,12,20,'supper'],["We went Tuesday. They were all out in the fields in their good hats.",17,-3,0],["October. But bring the harvest home with you."]);
+case_('file','orc',"Someone's sent cell nine a cake, sir. There's a file baked in it. Let it through?",'Parcel inspection: cake',['Weight','9 pounds','Filling','Raspberry, file'],'His cell door hasn\'t locked since March. He\'s never tried it.',
+["He's been filing the lock all night, sir. It was open. It's jammed shut now.",16,2,0],["Sent it back. So his mother came in person. She tried the door. They've gone home.",0,0,18],["Eat the cake. Send him the crumbs."]);
+case_('midsummer','rain',"We'd love to have your staff at our midsummer dance.",'Invitation: midsummer',['Dress','Flowers','Dancing','Until dawn'],'Attendance would be the first day off since the company was founded.',
+["How lovely. Your large friend has a daisy behind each ear. He won't let anyone remove them.",0,18,16],["What a pity. I'd had four hundred little chairs made. I'll put them away, one at a time.",14,-11,0],["Decline. Then attend."]);
+case_('squeak','sweeps',"Drawbridge has got a terrible squeak. Shall I oil it?",'Maintenance: drawbridge',['Squeak','Unearthly','Carries','3 miles'],'Village parents tell their children it\'s the Beast.',
+["Smooth as anything. The village thinks the Beast has died. They're having a street party.",0,3,17],["Left it squeaky. Sometimes I pop down and do it at three in the morning.",16,-2,0],["Oil it. Then hire a beast."]);
+
+mail('slide','hork',"The village wants to put a slide on Gerald.",'Alteration: Gerald',['Requested by','Children','Field','Steep'],'Gerald is held in place by one stick. The town hall is at the bottom.',
+["First kid kicked the stick out. Gerald went straight through the town hall. He's still got it.",16,12,0],["No slide. So they've knitted him a hat. He's opening the fair on Sunday.",0,2,15],["Remove the stick."]);
+mail('gate','hork',"Biscuit's eaten the gate. Can he have the other gate?",'Feed request: Biscuit',['Height','40 feet','Diet','Gates'],'With both gates gone, he can visit the village. He loves the village.',
+["He's down there now. He's pulling the school cart. All of him's smiling.",0,10,17],["Told him no. He did a big sigh. It set fire to the west road.",16,-2,0],["Feed him the village's gate."]);
+mail('hats','orc',"The school's written in, sir. The children would like hats to go with the uniforms.",'Uniform order: school hats',['Quantity','120','New school song','Yes'],'The children have started marching. Nobody told them to.',
+["They look very smart, sir. They've annexed the next school.",17,2,0],["No hats. They've unpicked our eye and sewn on a duck.",1,0,14],["Hats. And one desk, here, for the tallest."]);
+mail('loan','murray',"The spiders' shop is doing rather well. They'd like a loan to expand.",'Business loan: spiders',['New branches','9','Best seller','Curtains'],'Everything they sell is extremely sticky.',
+["They've opened in nine towns. A lot of people have gone in. It's very busy in there.",17,0,0],["The customers paid for it instead. They all own it together. Everyone has a cardigan.",0,2,16],["Lend them the money. Collect in flies."]);
+mail('margaret','kevin',"Margaret still hasn't hatched. Do you think I should sing to her?",'Noise permit: singing',['Day','40','Song','All of them'],'Kevin\'s singing once emptied a valley.',
+["I did the whole songbook! The valley's empty again. Margaret didn't even blink.",16,-5,0],["I'll just read to her, then. Everyone's started coming to listen. Hork does the voices.",2,15,9],["Sing to her. Close every door between us."]);
+mail('mother','burz',"The castle mother has done our accounts. She'd like an official title.",'Appointment: head of accounts',['Errors found','4,012','Errors by me','4,012'],'She has already written to nine villages to say sorry.',
+["She's given them their money back. She says I'll feel better. I do not feel better.",1,5,18],["She's gone home. She left a casserole. The label says 'For when you've thought about it.'",13,-7,0],["Appoint her. She may call me by my first name."]);
+mail('thursday','vil',"Your boys are a joy at knitting! Could they have Thursdays off for it?",'Leave request: 40 orcs',['Day','Thursday','Snacks','Provided'],'Thursday is the day we raid that village.',
+["Oh, marvelous! We'll put the kettle on. We used to hide on Thursdays.",0,12,17],["They came anyway. With the axes. They'd made us all scarves, mind you. They were in tears.",14,-9,0],["Raid them. Finish your row first."]);
+mail('supper','hork',"There's a harvest supper. Both armies. They want you to say a few words.",'Speaking request',['Guests','6,000','Pies','900'],'Nobody at the supper can remember what the war was about.',
+["You reminded them. It's all back on. There were pies in the air.",17,-3,0],["You didn't go, so Kevin did it. He talked about friendship. Then there was a hug. Six thousand people.",0,12,17],["Tell them the war was about pie."]);
+
 if(typeof module!=='undefined')module.exports={CASES,MAIL};
