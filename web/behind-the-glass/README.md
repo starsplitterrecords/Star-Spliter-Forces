@@ -15,7 +15,7 @@ A straight run to the manta takes about half an hour.
 Animals are never in danger, never perform on command and are never the joke. An animal without what it needs keeps to the back; that is the worst that happens.
 
 ## From the comic
-Azure Reach, its staff and their manner. The staff portraits.
+Azure Reach, its staff and their manner. The staff portraits, the cover, and Sea Turtle Thursdays (the first one is the day after the turtle feels at home, then every seventh day).
 
 ## Made up for the game
 Every line of dialogue and field note, the staff requests, the choice of species, the prices, and the layout of the four galleries.

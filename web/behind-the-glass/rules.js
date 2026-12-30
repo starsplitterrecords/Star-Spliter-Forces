@@ -191,7 +191,9 @@ const settled=(S,id)=>!!S.an[id]&&needs(S,id).every(n=>n.ok);
 const wonder=(S,g)=>Object.keys(S.an).filter(a=>!g||ANIMALS[a].g===g).reduce((n,a)=>n+ANIMALS[a].wonder*(settled(S,a)?1:.3),0);
 const smudgy=S=>{const l=Object.values(S.gal).map(g=>Math.min(1,(g.smudge||[]).reduce((n,s)=>n+s.a,0)/14));return l.length?Math.max(...l):0};
 /* guests a second, and what each one spends */
-const crowd=S=>(.12+Math.pow(wonder(S),.93)*.021)*(1-.3*smudgy(S))*(S.up.bench?1.15:1)*(S.fed>0?1.25:1);
+const crowd=S=>(.12+Math.pow(wonder(S),.93)*.021)*(1-.3*smudgy(S))*(S.up.bench?1.15:1)*(S.fed>0?1.25:1)*(thursday(S)?1.4:1);
+/* once the turtle feels at home, every seventh day is a Sea Turtle Thursday */
+const thursday=S=>S.thu!=null&&S.day>=S.thu&&(S.day-S.thu)%7===0&&settled(S,'turtle');
 const ticket=S=>8+(S.up.pretzel?2:0);
 const booked=S=>Object.keys(S.book).length;
 const fresh=()=>({v:1,money:140,day:1,t:0,calm:80,fed:0,appetite:1,guests:0,today:0,earned:0,an:{chromis:1},gal:{reef:{size:0,spots:['open','coral','open','open'],smudge:[]}},up:{},book:{},asked:[],closing:0,at:'reef',done:0});
