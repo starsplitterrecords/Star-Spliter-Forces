@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>West Corridor</title>
+<meta name="claude:search" content="West Corridor is a daily logic puzzle from the comic Stardust Station. A safety door has shut on the crew and won't open until everybody is standing where they can stand it. Read what each coworker says, place them along the corridor by the window, the vent, the latch panel and the crystals, and the door opens on a new short comic scene. One answer a day, no guessing, harder through the week. A seating, deduction or brain-teaser game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="title">
+  <div class="panel lid"><h1>West<br>Corridor</h1></div>
+  <p class="say" id="pitch"></p>
+  <button id="play" class="main"></button>
+  <button id="comic" class="panel"><img src="art/cover.jpg" alt="Cover of Stardust Station issue 1"><span><b>Stardust Station</b>Issue 1: Mandatory Proximity<em>See the comic</em></span></button>
+  <div class="row"><button id="days">Other days</button><button id="extra">More corridors</button></div>
+  <div class="row"><button id="how">How it works</button><button id="mute"></button></div>
+</main>
+<main id="game" hidden>
+  <header><button id="back" aria-label="Back to the front page"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><h2 id="name"></h2><span id="moves" role="status"></span><button id="noola"><img src="art/noola0.webp" alt="">Ask Noola</button></header>
+  <div id="stage"><section id="board" class="panel" aria-label="The corridor"></section>
+  <section id="tray" aria-label="People waiting for a place"></section></div>
+  <section id="clues" aria-label="What everyone says"></section>
+</main>
+<div id="veil" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script src="lines.js"></script><script src="rules.js"></script><script src="days.js"></script><script src="game.js"></script>
+</body></html>

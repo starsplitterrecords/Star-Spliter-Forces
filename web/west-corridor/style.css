@@ -1,0 +1,65 @@
+:root{--ink:#14101f;--paper:#fbf8f1;--night:#1d1750;--blue:#2f3fc4;--amber:#ffa52e;--caution:#ffce5c;--crystal:#a24df0;--bad:#7a22c4;--soft:#5b5468}
+*{box-sizing:border-box;margin:0}html,body{height:100%}[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:600 17px/1.35 "Saira Condensed","Arial Narrow",sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:#fff;border:3px solid var(--ink);min-height:46px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,#card a:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.main{background:var(--caution);font-weight:800;font-size:21px;min-height:56px}
+.panel{border:3px solid var(--ink);background:var(--night)}
+.say{font:700 17px/1.35 "Comic Neue","Comic Sans MS",cursive}
+.row{display:flex;gap:10px}.row button{flex:1}
+
+#title{max-width:460px;margin:0 auto;padding:14px 14px 28px;display:grid;gap:10px}
+.lid{height:min(42vh,330px);min-height:220px;background:url(art/shut.webp) 50% 60%/cover;display:flex;align-items:flex-start;padding:14px 16px}
+h1{font-weight:800;font-size:clamp(58px,17vw,82px);line-height:.84;text-transform:uppercase;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;letter-spacing:.01em}
+#pitch{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:12px 18px;position:relative;margin-top:-34px;margin-left:22px}
+#comic{display:flex;align-items:center;gap:14px;text-align:left;padding:8px;color:#e4e2ff;line-height:1.3}
+#comic img{width:62px;height:99px;object-fit:cover}#comic b{display:block;font-size:24px;font-weight:800;color:#fff;line-height:1.1}#comic em{display:block;font-style:normal;color:var(--caution);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+
+#game{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;gap:8px;padding:6px 8px}header button{min-height:44px}
+#back{width:44px;padding:0;border-color:transparent;background:none}#back svg{width:26px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:3.5}
+#name{font-size:20px;font-weight:800;line-height:1.05;white-space:nowrap}#moves{margin-left:auto;color:var(--soft);font-size:15px;text-align:right;line-height:1.1}
+#noola{display:flex;align-items:center;gap:7px;padding:0 10px 0 0;white-space:nowrap}#noola img{width:34px;height:38px;object-fit:cover;border-right:3px solid var(--ink)}
+#stage{padding:0 8px;flex:none}
+#board{position:relative;display:grid;grid-template-columns:repeat(var(--c),1fr) 30px;gap:5px;padding:5px;overflow:hidden;background:linear-gradient(#262064,#3a2a78 46%,#ff9d3c55 50%,#3a2a78 54%,#262064)}
+.wall{height:55px;position:relative;background:#15113f;border-bottom:3px solid #ff9d3c;overflow:hidden}.wall.b{border-bottom:0;border-top:3px solid #ff9d3c}
+.wall svg{position:absolute;left:0;top:1px;width:100%;height:calc(100% - 18px)}
+.wall span{position:absolute;left:0;right:0;bottom:0;background:#0b0830e0;color:#fff;font-size:13px;line-height:17px;text-align:center;white-space:nowrap}.wall.bare{background:repeating-linear-gradient(90deg,#2b2468 0 22px,#241d5a 22px 24px)}
+.spot{position:relative;aspect-ratio:1/1.06;padding:0;min-height:0;border:3px dashed #8f86d8;background:#1b1550;overflow:hidden;touch-action:none}
+.c2 .spot{aspect-ratio:1/.62}.c3 .spot{aspect-ratio:1/.86}.c2 .who img,.c3 .who img{object-position:50% 22%}
+.spot.on{border:3px solid var(--ink);background:#000}.spot.hot{background:#4b3fb0;border-color:var(--caution)}
+.who img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;pointer-events:none}
+.who b{position:absolute;left:0;bottom:0;background:var(--caution);border:solid var(--ink);border-width:2px 2px 0 0;font-size:13px;line-height:16px;padding:0 5px;font-weight:700;pointer-events:none}
+.who.bad{border-color:var(--crystal)}.who.bad b{background:#e3c4ff}.who.sel{outline:4px solid var(--caution);outline-offset:0;z-index:2}.who.lock b:after{content:"";display:inline-block;width:7px;height:7px;border-radius:9px;background:var(--blue);margin-left:5px;vertical-align:1px}
+#door{grid-row:1/5;grid-column:-2/-1;position:relative;background:repeating-linear-gradient(-45deg,#ffa52e 0 11px,#231b2e 11px 22px);border:3px solid var(--ink);display:grid;place-items:center;transition:background .5s}
+#door span{writing-mode:vertical-rl;background:var(--ink);color:#fff;font-weight:800;font-size:16px;padding:9px 2px;letter-spacing:.06em}
+.open #door{background:#7fe6ff;box-shadow:-10px 0 34px 8px #7fe6ffb0}.open #door span{background:none;color:var(--ink)}
+.gem{position:absolute;pointer-events:none;width:120px;height:120px;transform:scale(0);transition:transform .7s cubic-bezier(.2,1.5,.4,1);z-index:3;opacity:.94}
+#tray{display:flex;flex-wrap:wrap;gap:5px;padding:7px 0;min-height:14px}#tray .who{position:relative;width:calc((100% - 20px)/5);max-width:104px;height:50px;min-height:0;padding:0;overflow:hidden;touch-action:none}
+#tray .who img{object-position:50% 12%}
+.ghost{position:fixed;z-index:20;width:74px;height:80px;border:3px solid var(--ink);pointer-events:none;transform:translate(-50%,-62%) rotate(-3deg);box-shadow:0 8px 16px #0006}.ghost img{width:100%;height:100%;object-fit:cover}
+#clues{flex:1;min-height:0;overflow-y:auto;padding:5px 10px 26px;border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:9px;background:radial-gradient(#e6defa 22%,transparent 24%) 0 0/11px 11px var(--paper)}
+.clue{display:flex;align-items:center;gap:12px;flex:none}
+.clue>img{width:46px;height:52px;object-fit:cover;object-position:50% 15%;border:3px solid var(--ink);flex:none}
+.clue div{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:7px 13px 8px}
+.clue div:before{content:"";position:absolute;left:-10px;top:50%;width:14px;height:14px;margin-top:-8px;background:#fff;border:solid var(--ink);border-width:0 0 3px 3px;transform:skewY(-28deg) rotate(28deg)}
+.clue p{font:700 16px/1.28 "Comic Neue","Comic Sans MS",cursive}.clue strong{display:block;font-size:16px;font-weight:700;color:var(--blue);line-height:1.2;margin-top:3px}
+.clue.ok div{background:#eceaf2}.clue.ok p,.clue.ok strong{color:#6a6478}.clue.ok strong:before{content:"";display:inline-block;width:6px;height:11px;border:solid #2c8a4b;border-width:0 3px 3px 0;transform:rotate(42deg);margin:0 9px 1px 3px}
+.clue.no div{border-color:var(--crystal);background:#f6eaff}.clue.no strong{color:var(--bad)}.clue.no div:before{background:#f6eaff;border-color:var(--crystal)}
+.clue.dim{opacity:.42}
+#tip{font:700 16px/1.3 "Comic Neue",cursive;background:var(--caution);border:3px solid var(--ink);padding:8px 12px;flex:none}
+
+#veil{position:fixed;inset:0;background:#14101fc9;display:grid;place-items:center;padding:12px;z-index:30}
+#card{background:var(--paper);border:4px solid var(--ink);max-width:470px;width:100%;max-height:100%;overflow-y:auto;padding:16px;display:grid;gap:11px;outline:0}
+#card h2{font-size:32px;line-height:1;font-weight:800}#card p{font-size:18px}#card button,#card a.main{width:100%}
+#card a.main{display:grid;place-items:center;color:inherit;text-decoration:none;border:3px solid var(--ink)}
+#card img.strip{width:100%;display:block}#card .cover{width:min(230px,62%);border:3px solid var(--ink);margin:0 auto;display:block}
+#card .face{display:flex;gap:12px;align-items:center}#card .face img{width:84px;height:96px;object-fit:cover;border:3px solid var(--ink)}
+.cast{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.cast span{position:relative;aspect-ratio:1/1.15;border:3px solid var(--ink);overflow:hidden}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}.list button{padding:4px;line-height:1.1;font-size:16px;min-height:56px;width:auto!important}.list small{display:block;font-size:13px;color:var(--soft)}.list .done{background:#d9f3ff}
+#card.wide{max-width:560px}
+@media(max-height:720px){.lid{height:200px;min-height:0}h1{font-size:58px}.wall{height:48px}.c4 .spot,.c5 .spot{aspect-ratio:1/.92}#tray .who{height:46px}#title{gap:8px}}
+@media(min-width:900px){#game{display:grid;grid-template:auto 1fr/1.25fr 1fr}header{grid-column:1/3;padding:12px 16px}#stage{padding:6px 16px;align-self:start}#board{gap:8px;padding:8px;grid-template-columns:repeat(var(--c),1fr) 44px}.wall{height:80px}.wall svg{height:calc(100% - 23px)}.c2 #board{max-width:560px}.c3 #board{max-width:620px}.wall span{font-size:16px;line-height:21px}.who b{font-size:16px;line-height:20px}#tray{padding-top:12px;gap:8px}#tray .who{width:88px;height:92px}#clues{border-top:0;border-left:3px solid var(--ink);padding:8px 18px 30px}.clue p{font-size:18px}.clue strong{font-size:18px}#name{font-size:26px}
+ #title{max-width:900px;grid-template-columns:1fr 1fr;align-content:center;min-height:100%;gap:14px}.lid{grid-row:1/7;height:auto}h1{font-size:104px}#pitch{margin:0}}
+@media(min-width:900px) and (max-height:820px){#stage{max-width:none}.spot{aspect-ratio:1/.92}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
