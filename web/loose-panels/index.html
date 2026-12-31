@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Loose Panels</title>
+<meta name="claude:search" content="Loose Panels is a 3D sliding tile puzzle and memory matching game with art from the comic Stardust Station. Comic panels have come loose from the station wall as thick slabs. Slide them back into order inside a chunky metal frame, or flip them to find matching pairs of the crew, while crystals shrink, lamps come on and an octopus in a dome watches. Classic slider, 15 puzzle and pairs game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="cv" tabindex="0" aria-label="The puzzle. Use the arrow keys to slide or choose a slab, and Enter to flip one."></canvas>
+<p id="wait">Finding the screwdriver…</p>
+<section id="title" hidden>
+  <div class="row"><button id="slide" class="main">Slide</button><button id="match" class="main">Match</button></div>
+  <button id="comic"><img src="art/cover.jpg" alt="Cover of Stardust Station issue 1"><span><b>Stardust Station</b>The art is from Issue 1<em>See the comic</em></span></button>
+</section>
+<section id="hud" hidden>
+  <header><button id="back" aria-label="Back to the front page"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><span id="count" role="status"></span><button id="mute"></button></header>
+  <footer><button id="peek" aria-pressed="false">Picture</button><button id="nums" aria-pressed="false">Numbers</button><button id="zib"><img src="art/zib0.webp" alt="">Ask Zib</button></footer>
+</section>
+<div id="veil" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="wall.js"></script><script src="game.js"></script>
+</body></html>
